@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="刷卡紀錄">
+  <meta name="robots" content="noindex">
+  <title>刷卡紀錄</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 解鎖 -->
+  <section id="lock" class="lock" hidden>
+    <img src="icons/icon-192.png" alt="" class="lock-logo">
+    <h1>刷卡紀錄</h1>
+    <p class="muted">輸入電腦端設定的密碼來解開資料</p>
+    <form id="lock-form" autocomplete="off">
+      <input id="pw" type="password" placeholder="密碼" autocomplete="current-password" enterkeyhint="go">
+      <button type="submit" id="unlock-btn">解鎖</button>
+    </form>
+    <p id="lock-msg" class="lock-msg" role="alert"></p>
+  </section>
+
+  <!-- 主畫面 -->
+  <main id="main" hidden>
+    <header class="top">
+      <button id="prev" class="nav" aria-label="上個月">‹</button>
+      <h1 id="month"></h1>
+      <button id="next" class="nav" aria-label="下個月">›</button>
+    </header>
+    <p id="synced" class="synced"></p>
+
+    <section class="summary">
+      <div class="stat"><span class="label">總時數</span><span id="s-hours" class="value"></span></div>
+      <div class="stat"><span class="label">出勤</span><span id="s-days" class="value"></span></div>
+      <div class="stat"><span class="label">平均</span><span id="s-avg" class="value"></span></div>
+      <div class="stat warn"><span class="label">異常</span><span id="s-bad" class="value"></span></div>
+    </section>
+
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty" hidden>這個月沒有刷卡資料</p>
+
+    <footer class="foot">
+      <button id="logout" class="link">清除密碼</button>
+      <span id="ver" class="muted"></span>
+      <img src="assets/developer.png" alt="開發者 Roy Chen" class="dev">
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
