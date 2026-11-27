@@ -1,6 +1,6 @@
 // 離線快取：App 檔案先連網抓最新版，失敗（離線）才用快取。
 // data.enc 不經過這裡快取，由 app.js 自己存一份到 localStorage。
-const CACHE = 'arc-card-v1';
+const CACHE = 'arc-card-v2';
 const ASSETS = [
   './',
   './index.html',

@@ -77,6 +77,15 @@ main { max-width: 560px; margin: 0 auto; padding: 8px 16px 16px; }
 .nav:disabled { opacity: .3; }
 .synced { margin: 4px 0 12px; text-align: center; font-size: 13px; color: var(--muted); }
 .synced.old { color: var(--bad); }
+.sync-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 4px 0 12px; }
+.sync-row .synced { margin: 0; }
+.refresh {
+  width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--surface); color: var(--accent);
+  font-size: 18px; line-height: 1; box-shadow: 0 1px 2px rgb(0 0 0 / .06);
+}
+.refresh:disabled { opacity: .7; }
+.refresh.spin { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
 .stat {

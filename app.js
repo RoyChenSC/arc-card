@@ -3,7 +3,7 @@
 // 密碼只在解鎖時使用；導出的金鑰以「不可匯出」的 CryptoKey 存在 IndexedDB，不存明文密碼。
 'use strict';
 
-const VERSION = '1.0';
+const VERSION = '1.1';
 const LS_BLOB = 'arc-card-blob';      // 最後一次成功下載的加密資料（離線時使用）
 const LS_MONTH = 'arc-card-month';
 const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
@@ -52,10 +52,14 @@ async function decrypt(blob, key) {
 }
 
 // ---------- 讀取資料 ----------
+let fetchedOk = false;  // 這次是否真的從網路拿到資料（離線時用的是上次的副本）
+
 async function loadBlob() {
+  fetchedOk = false;
   try {
     const res = await fetch('data.enc?t=' + Date.now(), { cache: 'no-store' });
     if (res.ok) {
+      fetchedOk = true;
       const text = await res.text();
       try { localStorage.setItem(LS_BLOB, text); } catch (e) { /* 空間不足時仍可顯示 */ }
       return JSON.parse(text);
@@ -210,6 +214,22 @@ function render() {
 
 $('prev').addEventListener('click', () => { current = months[months.indexOf(current) - 1]; render(); });
 $('next').addEventListener('click', () => { current = months[months.indexOf(current) + 1]; render(); });
+
+// 手動重新整理：重新下載 GitHub 上最新的 data.enc（不會讓電腦去抓 eHR）
+$('refresh').addEventListener('click', async () => {
+  const btn = $('refresh');
+  const before = data && data.synced;
+  btn.disabled = true;
+  btn.classList.add('spin');
+  const t0 = Date.now();
+  await start();
+  await new Promise((r) => setTimeout(r, Math.max(0, 600 - (Date.now() - t0))));  // 至少轉一下，讓人看得出有動作
+  btn.classList.remove('spin');
+  btn.disabled = false;
+  if (!data) return;  // 換了密碼，已回到解鎖畫面
+  const note = !fetchedOk ? '（沒有網路，顯示上次的資料）' : data.synced === before ? '（已是最新）' : '（已更新）';
+  $('synced').append(document.createTextNode(note));
+});
 
 // 從背景回到前景時重新抓資料（電腦端可能剛同步）
 document.addEventListener('visibilitychange', () => {
