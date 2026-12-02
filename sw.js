@@ -1,6 +1,6 @@
 // 離線快取：App 檔案先連網抓最新版，失敗（離線）才用快取。
 // data.enc 不經過這裡快取，由 app.js 自己存一份到 localStorage。
-const CACHE = 'arc-card-v2';
+const CACHE = 'arc-card-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -17,10 +17,11 @@ self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 
+// 只清自己的舊快取：同網域 roychensc.github.io 的其他 App 共用快取空間，不可刪別人的（2026-12-02 修正）
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('arc-card-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
